@@ -13,6 +13,7 @@ concrete about what a decision costs to build, operate and support.
 | **[tennis-bot](https://github.com/ignacio-montero/tennis-bot)** | Council courts are gone within seconds of the booking window opening | **Stops at the unpaid hold and hands off to a human.** That single scope cut removes card storage, PCI and 3-D Secure from the product entirely. Technically: firing against an NTP- and server-`Date`-corrected clock, because local midnight isn't their midnight |
 | **[media-tracker](https://github.com/ignacio-montero/media-tracker)** | Keep a reading and watching history that answers questions a spreadsheet can't | Private per-user accounts from day one, since the data is personal — which set the auth and isolation requirements before any code. Technically: tenant isolation enforced per query rather than per route, so there's no IDOR |
 | **[legobot](https://github.com/ignacio-montero/legobot)** | Rental LEGO sets come back in stock unpredictably and get taken fast | **Notify-only, never auto-claim** — the action commits a real borrow and a delivery, so a human stays in the loop. Technically: keying on immutable product ids after finding the site's URL slugs name the wrong set |
+| **[mise-recipes](https://github.com/ignacio-montero/mise-recipes)** | Recipes arrive as Instagram Reels and TikToks, where they can't be searched and can't be cooked from | **Tries the free, exact route before the clever one** — recipe sites already publish `schema.org/Recipe`, so a website import is parsed deterministically and never reaches a model. The test that proves it deletes the API key and imports anyway. Technically: the dedupe key is the *resolved* URL, because iOS share links carry a per-share token that differs every time you share the same post |
 
 ### How I work
 
@@ -22,7 +23,7 @@ concrete about what a decision costs to build, operate and support.
   more risk than any amount of implementation would have.
 - **Decisions get written down.** Each repo keeps a `docs/DECISIONS.md` with what was chosen,
   what was rejected, and the reasoning. Usually more interesting than the diff.
-- **Tests are the contract** — 1,067 across the four repos. Not a target; it's what let me
+- **Tests are the contract** — 1,497 across the five repos. Not a target; it's what let me
   replace a matching algorithm and rewrite four repos' history without breaking anything.
 - **Boring infrastructure on purpose.** Multi-stage Docker builds, pinned image tags pulled
   from a registry, services bound to a private Tailscale address rather than `0.0.0.0`, and
